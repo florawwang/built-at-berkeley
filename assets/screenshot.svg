@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">
+  <!-- window frame -->
+  <rect width="940" height="560" rx="14" fill="#0c1015"/>
+  <rect x="0.5" y="0.5" width="939" height="559" rx="13.5" fill="none" stroke="#232b34"/>
+  <rect x="0" y="0" width="940" height="40" rx="14" fill="#141a21"/>
+  <rect x="0" y="26" width="940" height="14" fill="#141a21"/>
+  <circle cx="24" cy="20" r="5" fill="#ff5f57"/><circle cx="42" cy="20" r="5" fill="#febc2e"/><circle cx="60" cy="20" r="5" fill="#28c840"/>
+  <rect x="300" y="11" width="340" height="18" rx="9" fill="#0c1015"/>
+  <text x="470" y="24" fill="#5b6672" font-size="11" text-anchor="middle">built-at-berkeley · builders</text>
+
+  <!-- header -->
+  <text x="34" y="78" fill="#FDB515" font-size="11" font-weight="700" letter-spacing="2.4">TOP BUILDERS</text>
+  <text x="34" y="108" fill="#e9edf1" font-size="24" font-weight="800" letter-spacing="-0.6">Top UC Berkeley builders</text>
+  <text x="34" y="132" fill="#94a0ac" font-size="12.5">68 notable Berkeley builders — founders, open-source authors, and lab researchers — each primary-source verified.</text>
+
+  <!-- chips -->
+  <g font-size="12" font-weight="600">
+    <rect x="34"  y="150" width="42"  height="26" rx="13" fill="#003262"/><text x="55"  y="167" fill="#fff" text-anchor="middle">All</text>
+    <rect x="86"  y="150" width="128" height="26" rx="13" fill="#141a21" stroke="#232b34"/><text x="150" y="167" fill="#94a0ac" text-anchor="middle">AI infra &amp; systems</text>
+    <rect x="224" y="150" width="132" height="26" rx="13" fill="#141a21" stroke="#232b34"/><text x="290" y="167" fill="#94a0ac" text-anchor="middle">AI apps &amp; consumer</text>
+    <rect x="366" y="150" width="70"  height="26" rx="13" fill="#141a21" stroke="#232b34"/><text x="401" y="167" fill="#94a0ac" text-anchor="middle">Crypto</text>
+    <rect x="446" y="150" width="150" height="26" rx="13" fill="#141a21" stroke="#232b34"/><text x="521" y="167" fill="#94a0ac" text-anchor="middle">Robotics / bio / climate</text>
+  </g>
+
+  <!-- search + toggle -->
+  <rect x="34" y="188" width="300" height="30" rx="8" fill="#141a21" stroke="#232b34"/>
+  <text x="46" y="207" fill="#5b6672" font-size="12">Search name or what they built…</text>
+  <g>
+    <rect x="344" y="188" width="150" height="30" rx="8" fill="#141a21" stroke="#232b34"/>
+    <rect x="345" y="189" width="74" height="28" rx="7" fill="#003262"/>
+    <text x="382" y="207" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">▤ Cards</text>
+    <text x="456" y="207" fill="#94a0ac" font-size="11.5" font-weight="600" text-anchor="middle">▦ Sheet</text>
+  </g>
+  <rect x="504" y="188" width="112" height="30" rx="8" fill="none" stroke="#FDB515"/>
+  <text x="560" y="207" fill="#FDB515" font-size="11.5" font-weight="700" text-anchor="middle">+ Add a builder</text>
+  <text x="34" y="240" fill="#94a0ac" font-size="11">Showing 68 of 68 builders · illustrative sample data</text>
+
+  <!-- cards (fake data) -->
+  <g font-size="12">
+    <!-- card template repeated -->
+    <!-- row 1 -->
+    <g>
+      <rect x="34" y="256" width="286" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="48" y="282" fill="#e9edf1" font-size="14" font-weight="700">John Doe</text>
+      <rect x="252" y="270" width="54" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="279" y="283" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">BAIR</text>
+      <text x="48" y="301" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· CS PhD '21</tspan></text>
+      <text x="48" y="322" fill="#c9d1d9" font-size="12">Helion — AI answer engine (~$2B)</text>
+      <text x="48" y="352" fill="#FDB515" font-size="11">↗ Helion · @johndoe</text>
+      <text x="48" y="372" fill="#5b6672" font-size="9.5" letter-spacing="0.4">AI INFRA &amp; SYSTEMS</text>
+    </g>
+    <g>
+      <rect x="330" y="256" width="286" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="344" y="282" fill="#e9edf1" font-size="14" font-weight="700">Jane Doe</text>
+      <rect x="546" y="270" width="60" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="576" y="283" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">Sky Lab</text>
+      <text x="344" y="301" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· EECS '25</tspan></text>
+      <text x="344" y="322" fill="#c9d1d9" font-size="12">Vane — open-source LLM serving (12k★)</text>
+      <text x="344" y="352" fill="#FDB515" font-size="11">↗ project · gh/janedoe</text>
+      <text x="344" y="372" fill="#5b6672" font-size="9.5" letter-spacing="0.4">AI INFRA &amp; SYSTEMS</text>
+    </g>
+    <g>
+      <rect x="626" y="256" width="280" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="640" y="282" fill="#e9edf1" font-size="14" font-weight="700">John Roe</text>
+      <rect x="836" y="270" width="60" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="866" y="283" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">RISELab</text>
+      <text x="640" y="301" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· CS PhD '19</tspan></text>
+      <text x="640" y="322" fill="#c9d1d9" font-size="12">Relay — distributed ML compute</text>
+      <text x="640" y="352" fill="#FDB515" font-size="11">↗ Relay · @johnroe</text>
+      <text x="640" y="372" fill="#5b6672" font-size="9.5" letter-spacing="0.4">AI INFRA &amp; SYSTEMS</text>
+    </g>
+    <!-- row 2 -->
+    <g>
+      <rect x="34" y="396" width="286" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="48" y="422" fill="#e9edf1" font-size="14" font-weight="700">Jane Roe</text>
+      <rect x="242" y="410" width="64" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="274" y="423" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">AUTOLab</text>
+      <text x="48" y="441" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· ME PhD</tspan></text>
+      <text x="48" y="462" fill="#c9d1d9" font-size="12">Gantry — warehouse manipulation AI</text>
+      <text x="48" y="492" fill="#FDB515" font-size="11">↗ Gantry · in/janeroe</text>
+      <text x="48" y="512" fill="#5b6672" font-size="9.5" letter-spacing="0.4">ROBOTICS, BIO &amp; CLIMATE</text>
+    </g>
+    <g>
+      <rect x="330" y="396" width="286" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="344" y="422" fill="#e9edf1" font-size="14" font-weight="700">Alex Doe</text>
+      <rect x="552" y="410" width="54" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="579" y="423" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">YC</text>
+      <text x="344" y="441" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· CS (dropout)</tspan></text>
+      <text x="344" y="462" fill="#c9d1d9" font-size="12">Sift — AI personal assistant ($3M seed)</text>
+      <text x="344" y="492" fill="#FDB515" font-size="11">↗ Sift · @alexdoe</text>
+      <text x="344" y="512" fill="#5b6672" font-size="9.5" letter-spacing="0.4">AI APPS &amp; CONSUMER</text>
+    </g>
+    <g>
+      <rect x="626" y="396" width="280" height="128" rx="10" fill="#141a21" stroke="#232b34"/>
+      <text x="640" y="422" fill="#e9edf1" font-size="14" font-weight="700">Sam Doe</text>
+      <rect x="820" y="410" width="76" height="18" rx="9" fill="rgba(127,176,224,.10)" stroke="rgba(127,176,224,.35)"/>
+      <text x="858" y="423" fill="#7fb0e0" font-size="9.5" font-weight="700" text-anchor="middle">SkyDeck</text>
+      <text x="640" y="441" fill="#FDB515" font-size="11" font-weight="700">Berkeley <tspan fill="#94a0ac" font-weight="600">· Bioengineering</tspan></text>
+      <text x="640" y="462" fill="#c9d1d9" font-size="12">Nomex — needle-free drug delivery</text>
+      <text x="640" y="492" fill="#FDB515" font-size="11">↗ Nomex · in/samdoe</text>
+      <text x="640" y="512" fill="#5b6672" font-size="9.5" letter-spacing="0.4">ROBOTICS, BIO &amp; CLIMATE</text>
+    </g>
+  </g>
+</svg>

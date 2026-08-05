@@ -1,0 +1,7 @@
+# The sweep agent is standard-library only (urllib, json, re, hashlib) so it
+# runs anywhere with a bare Python 3.9+ and no pip install.
+#
+# Add a search backend key instead of a package to get richer results:
+#   BRAVE_API_KEY   — https://brave.com/search/api/  (free tier)
+#   SERPAPI_KEY     — https://serpapi.com/           (Google results, paid)
+# With neither set, the agent falls back to keyless DuckDuckGo.

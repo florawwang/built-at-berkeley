@@ -1,0 +1,27 @@
+# ── build noise ─────────────────────────────────────────────
+__pycache__/
+*.pyc
+_site/
+.DS_Store
+
+# ── PRIVATE DATA — never publish the roster ─────────────────
+# A public GitHub repo makes every committed file public. Everything below
+# contains real people/companies (the roster) or research notes, so it stays
+# local only. The public repo shows the ENGINE (agent/sweep.py, scoring.py,
+# search.py) + README, never the data.
+# NOTE: git ignores trailing inline comments — keep patterns on their own line.
+
+# every state_*.json roster
+data/
+# generated dashboards embed the full roster
+*.html
+# the 68 builders
+agent/builders_data.py
+# per-founder majors
+agent/founder_majors.py
+# seed rosters (confirmed founders)
+agent/batch*.py
+# dashboard generator — embeds names in _NOTE_FIXES
+agent/landing.py
+# raw research notes (names, unverified leads)
+scratch_*.md
