@@ -25,3 +25,8 @@ agent/batch*.py
 agent/landing.py
 # raw research notes (names, unverified leads)
 scratch_*.md
+
+# search key for agent/refresh.sh (BRAVE_API_KEY=...)
+.env
+# per-company sector overlay (names real companies)
+agent/company_sectors.py

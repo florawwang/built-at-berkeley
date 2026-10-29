@@ -105,7 +105,41 @@ def _serpapi(query, count=10):
     return out
 
 
+def _ddg_lite(query, count=10):
+    # DuckDuckGo's "lite" endpoint (a POST form). The html.duckduckgo.com one
+    # now answers scripted requests with a bot challenge; lite still serves
+    # plain results, so it is tried first.
+    import re
+    from html import unescape
+    req = urllib.request.Request(
+        "https://lite.duckduckgo.com/lite/",
+        data=urllib.parse.urlencode({"q": query}).encode(),
+        headers={"User-Agent": "Mozilla/5.0 " + USER_AGENT})
+    with urllib.request.urlopen(req, timeout=TIMEOUT, context=_SSL) as r:
+        html = r.read().decode("utf-8", "replace")
+    if "result-link" not in html and ("challenge" in html or "anomaly" in html
+                                      or "<title>\n        DuckDuckGo" in html):
+        # Bot challenge after a burst of queries. Raise so search() retries
+        # with backoff instead of treating it as "no results".
+        raise RuntimeError("duckduckgo rate-limited (bot challenge)")
+    links = re.findall(r"<a[^>]*href=\"(.*?)\"[^>]*class='result-link'[^>]*>(.*?)</a>", html, re.S)
+    snips = re.findall(r"class='result-snippet'[^>]*>(.*?)</td>", html, re.S)
+    out = []
+    for i, (href, title) in enumerate(links[:count]):
+        snip = snips[i] if i < len(snips) else ""
+        out.append({"title": unescape(re.sub(r"<.*?>", "", title)).strip(),
+                    "snippet": unescape(re.sub(r"<.*?>", "", snip)).strip(),
+                    "url": href})
+    return out
+
+
 def _ddg(query, count=10):
+    try:
+        res = _ddg_lite(query, count)
+        if res:
+            return res
+    except Exception:
+        pass
     # DuckDuckGo's keyless HTML endpoint. Fragile by nature; best-effort.
     import re
     from html import unescape
@@ -134,6 +168,9 @@ def active_backend():
     return "duckduckgo", _ddg
 
 
+RATE_LIMIT_BACKOFF = 45   # seconds; keyless DuckDuckGo lifts its challenge in about a minute
+
+
 def search(query, count=10, retries=2):
     name, fn = active_backend()
     last = None
@@ -142,7 +179,9 @@ def search(query, count=10, retries=2):
             return fn(query, count)
         except Exception as e:          # network / parse / rate-limit
             last = e
-            time.sleep(1.5 * (attempt + 1))
+            wait = RATE_LIMIT_BACKOFF * (attempt + 1) if "rate-limited" in str(e) \
+                else 1.5 * (attempt + 1)
+            time.sleep(wait)
     print(f"  [search:{name}] failed for {query!r}: {last}")
     return []
 
