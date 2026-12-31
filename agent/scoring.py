@@ -24,7 +24,9 @@ POSITIVE = [
     r"berkeley eecs",
     r"berkeley\s+(?:computer science|cs\b)",
     r"@berkeley\.edu",
-    r"berkeley\s+(?:m\.?s\.?|b\.?s\.?|b\.?a\.?|ph\.?d\.?|master'?s|bachelor'?s|undergrad)",
+    # (?![a-z]) so "Berkeley BART" / "Berkeley basketball" / "Berkeley MSA" don't
+    # read as "Berkeley B.A." / "Berkeley M.S." degrees.
+    r"berkeley\s+(?:m\.?s\.?|b\.?s\.?|b\.?a\.?|ph\.?d\.?|master'?s|bachelor'?s|undergrad)(?![a-z])",
     r"\bhaas\b",                       # Haas School of Business — counts
     r"cal\s+(?:eecs|berkeley)",
 ]
@@ -46,8 +48,12 @@ AMBIGUOUS = [
 ]
 
 # A bare "berkeley" with no qualifier: weak, only meaningful near education words.
-EDU_CONTEXT = r"(?:studied|degree|alumni|alum|grad(?:uated)?|major|education|" \
-              r"b\.?s\.?|m\.?s\.?|ph\.?d\.?|undergrad|master|bachelor|eecs|cs)"
+# Anchored on both sides so short tokens can't match inside other words
+# ("cs" in "physics", "ms" in "systems", "bs" in "labs").
+EDU_CONTEXT = r"(?<![a-z])(?:stud(?:ied|ying|ent|ents)|degrees?|alum(?:ni|na|nus|s)?|" \
+              r"grad(?:uate[ds]?|s)?|major(?:ed|s)?|education|" \
+              r"b\.?s\.?|m\.?s\.?|ph\.?d\.?|undergrad(?:uate)?|master(?:'?s)?|" \
+              r"bachelor(?:'?s)?|eecs|cs)(?![a-z])"
 
 
 def _find(patterns, text):
@@ -126,6 +132,8 @@ if __name__ == "__main__":
         ("MS at UC Berkeley, previously at Berkeley Lab", "confirmed"),
         ("graduated from Berkeley, CS major", "review"),
         ("lives in Berkeley", "none"),
+        ("two blocks from the Downtown Berkeley BART station", "none"),
+        ("Berkeley startup building robotics systems for labs", "none"),
     ]
     ok = True
     for text, want in cases:

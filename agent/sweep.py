@@ -9,7 +9,14 @@ Usage:
   python agent/sweep.py --no-search     # re-score/forecast/diff on stored data only
   python agent/sweep.py --reseed        # rebuild companies from batch.py seed
   python agent/sweep.py --backlog N     # also probe N 'founders-not-found' companies
-  python agent/scoring.py               # scorer self-test
+  python agent/sweep.py --scorer regex  # skip Claude even if credentials are set
+  python agent/scoring.py               # regex scorer self-test
+  python agent/evals.py                 # eval set: regex vs Claude, side by side
+
+Scoring: every snippet goes through the regex scorer (scoring.py). With
+--scorer auto (default) and Anthropic credentials configured, Claude then
+verifies each Berkeley-ish snippet against skills/berkeley-verification/SKILL.md
+(see claude_scorer.py for the guardrails). No credentials = regex only.
 
 Search backend is chosen by env (see search.py): BRAVE_API_KEY > SERPAPI_KEY >
 keyless DuckDuckGo fallback. No key still runs; results are just thinner.
@@ -28,6 +35,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import importlib     # noqa: E402
+import claude_scorer  # noqa: E402
 import scoring        # noqa: E402
 import search         # noqa: E402
 
@@ -156,7 +164,7 @@ def attribute(text, companies):
     return None
 
 
-def run_sweep(state, backlog=0):
+def run_sweep(state, backlog=0, score_text=scoring.score_text):
     companies = state["companies"]
     fp = set(n.lower() for n in state.get("known_false_positives", []))
 
@@ -178,7 +186,7 @@ def run_sweep(state, backlog=0):
         print(f"  {len(results):2d} results  {q}")
         for r in results:
             blob = f"{r.get('title','')} {r.get('snippet','')}"
-            tier, score, hits = scoring.score_text(blob)
+            tier, score, hits = score_text(blob)
             if tier == "none":
                 continue
             hit_count += 1
@@ -338,10 +346,21 @@ def main():
     ap.add_argument("--reseed", action="store_true")
     ap.add_argument("--backlog", type=int, default=0,
                     help="also probe this many companies from the backlog")
+    ap.add_argument("--scorer", default="auto", choices=["auto", "regex", "claude"],
+                    help="auto = Claude when credentials are set, else regex")
     args = ap.parse_args()
+
+    use_claude = args.scorer == "claude" or (
+        args.scorer == "auto" and claude_scorer.available())
+    if args.scorer == "claude" and not claude_scorer.available():
+        sys.exit("--scorer claude: install the SDK (pip install anthropic) and "
+                 "sign in (ant auth login, or set ANTHROPIC_API_KEY)")
+    score_text = claude_scorer.score_text if use_claude else scoring.score_text
 
     select_dataset(args.dataset)
     print(f"Dataset: {args.dataset}  ({batch.BATCH_SIZE} unique companies)")
+    print("Scorer: " + (f"regex + Claude ({claude_scorer.MODEL})" if use_claude
+                        else "regex"))
 
     prior = None
     if os.path.exists(STATE_PATH) and not args.reseed:
@@ -351,7 +370,16 @@ def main():
     state = load_state(reseed=args.reseed)
 
     if not args.no_search:
-        state = run_sweep(state, backlog=args.backlog)
+        state = run_sweep(state, backlog=args.backlog, score_text=score_text)
+        if use_claude:
+            s = claude_scorer.stats
+            print(f"  Claude: {s['api_calls']} API calls, {s['cache_hits']} cached, "
+                  f"{s['prefiltered']} skipped by pre-filter, "
+                  f"{s['fallbacks']} fell back to regex")
+            if claude_scorer.disabled_reason():
+                print(f"  ⚠  Claude scorer stopped mid-run "
+                      f"({claude_scorer.disabled_reason()}); remaining snippets "
+                      f"were scored by regex only.")
 
     state = forecast(state)
 

@@ -24,12 +24,39 @@ to add anyone I can't verify actually went to Berkeley.
 
 ## How it works
 
-Nothing fancy, and nothing runs on a server:
+Nothing runs on a server. One sweep is:
 
 ```
-a seed list → a search sweep to find more → scoring that only counts real
-UC Berkeley (ignores traps like "Berkeley College" or Berkeley Lab) → rebuild the pages
+seed list → search sweep → score each snippet → diff against last run →
+save → rebuild the pages
 ```
+
+Scoring is the part that matters, because "Berkeley" shows up in a lot of text
+that has nothing to do with the university. It happens in two layers:
+
+1. **Regex** ([agent/scoring.py](agent/scoring.py)) scores every snippet. It only
+   counts real UC Berkeley and knows the obvious traps: Berkeley College,
+   Berkeley Lights, "located in Berkeley, CA", Berkeley Lab.
+2. **Claude** ([agent/claude_scorer.py](agent/claude_scorer.py)) then checks each
+   Berkeley-ish snippet against the rules in
+   [skills/berkeley-verification/SKILL.md](skills/berkeley-verification/SKILL.md)
+   and returns a structured verdict. This catches what regex can't: "Haas" the
+   F1 team, a hackathon judge who studied somewhere else, Berkeley City College.
+
+The model doesn't get the last word. It has to quote the words its verdict
+rests on, and if that quote isn't literally in the snippet the result is sent to
+review. It can throw a snippet out, but it can only raise one a single tier
+above what regex gave it. Anything unclear is parked for me to look at. With no
+API credentials, the whole thing runs on regex alone.
+
+### Evals
+
+[evals/cases.json](evals/cases.json) is a set of made-up snippets (clear
+positives, false-positive traps, one prompt injection) with the tier each should
+get. `python agent/evals.py` runs both scorers over it side by side, and
+[the workflow](.github/workflows/watch.yml) runs it on every push and weekly.
+Regex passes 21 of the 29 cases; the other 8 are its known misses and are the
+reason the second layer exists.
 
 ## Running it
 
@@ -38,4 +65,11 @@ python agent/landing.py     # rebuild the pages
 open index.html             # view it
 ```
 
-That's it.
+The Claude layer is optional:
+
+```bash
+pip install anthropic
+ant auth login              # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python agent/evals.py       # regex vs Claude on the eval set
+python agent/sweep.py       # a sweep, scored by regex + Claude
+```

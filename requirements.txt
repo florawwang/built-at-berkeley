@@ -5,3 +5,7 @@
 #   BRAVE_API_KEY   — https://brave.com/search/api/  (free tier)
 #   SERPAPI_KEY     — https://serpapi.com/           (Google results, paid)
 # With neither set, the agent falls back to keyless DuckDuckGo.
+#
+# Optional: the Claude scorer (agent/claude_scorer.py). Without it, or without
+# credentials, the sweep and the evals run on the regex scorer alone.
+anthropic

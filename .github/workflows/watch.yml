@@ -1,0 +1,55 @@
+name: scorer evals
+
+# Runs the eval set in evals/cases.json against the scorer.
+#   - on every push / PR that touches the scorer, the rules, or the cases
+#   - every Monday, to catch drift in the model behind the Claude scorer
+#
+# The sweep itself (agent/sweep.py) is NOT run here. It needs the private
+# roster, and this repo is public: Actions logs and artifacts on a public repo
+# are readable by anyone signed in to GitHub. The sweep stays on the local
+# launchd job (agent/refresh.sh).
+
+on:
+  push:
+    paths: ["agent/**", "skills/**", "evals/**", "requirements.txt", ".github/workflows/watch.yml"]
+  pull_request:
+    paths: ["agent/**", "skills/**", "evals/**", "requirements.txt", ".github/workflows/watch.yml"]
+  schedule:
+    - cron: "0 16 * * 1"   # Mondays 16:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regex:
+    name: regex scorer + guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python agent/scoring.py
+      - run: python agent/evals.py --scorer regex
+
+  claude:
+    name: Claude scorer
+    runs-on: ubuntu-latest
+    # Secrets are not passed to pull requests from forks, so skip those.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run evals on Claude
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::ANTHROPIC_API_KEY secret not set; skipping the Claude evals."
+            exit 0
+          fi
+          pip install -r requirements.txt
+          python agent/evals.py --scorer claude --no-cache
